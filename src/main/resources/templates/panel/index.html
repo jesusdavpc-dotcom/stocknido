@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Panel')}">
+    <title>Panel</title></head>
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main>
+    <h1>Panel</h1>
+    <div class="tarjeta">
+        <h2>Ventas de hoy</h2>
+        <p th:text="'$ ' + ${#numbers.formatDecimal(totalHoy, 1, 'POINT', 0, 'COMMA')}"></p>
+    </div>
+    <div class="tarjeta">
+        <h2 class="alerta">Alertas de stock</h2>
+        <table>
+            <tr><th>Producto</th><th>Stock</th><th>Mínimo</th></tr>
+            <tr th:each="p : ${alertas}">
+                <td th:text="${p.nombre}"></td>
+                <td th:text="${p.stock}"></td>
+                <td th:text="${p.stockMinimo}"></td>
+            </tr>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Usuarios')}">
+    <title>Usuarios</title></head>
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main>
+    <h1>Usuarios</h1>
+    <div class="tarjeta">
+        <a th:href="@{/usuarios/nuevo}">Nuevo usuario</a>
+        <table>
+            <tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Activo</th><th></th></tr>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.nombre}"></td>
+                <td th:text="${u.correo}"></td>
+                <td th:text="${u.rol}"></td>
+                <td th:text="${u.activo} ? 'Sí' : 'No'"></td>
+                <td><a th:href="@{/usuarios/{id}/editar(id=${u.id})}">Editar</a></td>
+            </tr>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

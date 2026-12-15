@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Usuario')}">
+    <title>Usuario</title></head>
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main>
+    <h1>Usuario</h1>
+    <div class="tarjeta">
+        <form th:action="@{/usuarios}" th:object="${form}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <label>Nombre <input th:field="*{nombre}"></label>
+            <label>Correo <input type="email" th:field="*{correo}"></label>
+            <label>Contraseña (mín. 8) <input type="password" name="clave" autocomplete="new-password"></label>
+            <label>Rol
+                <select th:field="*{rol}">
+                    <option th:each="r : ${roles}" th:value="${r}" th:text="${r}"></option>
+                </select>
+            </label>
+            <label>Activo <input type="checkbox" th:field="*{activo}"></label>
+            <button>Guardar</button>
+            <p class="alerta" th:each="e : ${#fields.errors('*')}" th:text="${e}"></p>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

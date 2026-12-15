@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Punto de venta')}">
+    <title>Lista de Ventas</title></head>
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main>
+    <h1>Punto de venta</h1>
+    <div class="tarjeta">
+        <form th:action="@{/ventas}" method="post">
+            <table>
+                <tr><th>Producto</th><th>Cantidad</th></tr>
+                <tr th:each="i : ${#numbers.sequence(0, 4)}">
+                    <td>
+                        <select th:name="|lineas[${i}].productoId|">
+                            <option value="">-- ninguno --</option>
+                            <option th:each="p : ${productos}" th:value="${p.id}"
+                                    th:text="|${p.nombre} - ${p.precio} pesos (${p.stock} disp.)|"></option>
+                        </select>
+                    </td>
+                    <td><input type="number" min="1" value="1" th:name="|lineas[${i}].cantidad|"></td>
+                </tr>
+            </table>
+            <button>Cobrar</button>
+        </form>
+    </div>
+    <div class="tarjeta">
+        <h2>Últimas ventas</h2>
+        <table>
+            <tr><th>#</th><th>Fecha</th><th>Vendedor</th><th>Total</th><th>Estado</th><th></th></tr>
+            <tr th:each="v : ${ventas}">
+                <td th:text="${v.id}"></td>
+                <td th:text="${#temporals.format(v.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${v.usuario.nombre}"></td>
+                <td th:text="${v.total}"></td>
+                <td th:text="${v.estado}"></td>
+                <td>
+                    <form th:if="${esAdmin and v.estado.name() == 'CONFIRMADA'}"
+                          th:action="@{/ventas/{id}/anular(id=${v.id})}" method="post">
+                        <input name="motivo" placeholder="Motivo" required maxlength="200">
+                        <button>Anular</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

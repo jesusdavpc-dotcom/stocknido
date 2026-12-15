@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabeza(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo}">Inventario</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header th:fragment="menu">
+    <nav>
+        <a th:href="@{/}">Panel</a>
+        <a th:href="@{/ventas}">Ventas</a>
+        <a th:href="@{/productos}">Productos</a>
+        <a th:if="${esAdmin}" th:href="@{/compras}">Compras</a>
+        <a th:if="${esAdmin}" th:href="@{/usuarios}">Usuarios</a>
+        <a th:if="${esAdmin}" th:href="@{/reportes}">Reportes</a>
+        <span></span>
+        <form th:action="@{/logout}" method="post"><button>Salir</button></form>
+    </nav>
+    <p id="mensaje"
+   th:if="${mensaje != null or error != null}"
+   th:classappend="${error != null} ? 'error'"
+   th:text="${error != null ? error : mensaje}"></p>
+</header>
+<footer th:fragment="pie" style="text-align:center;padding:1rem">Tienda La Esquina</footer>
+</body>
+</html>

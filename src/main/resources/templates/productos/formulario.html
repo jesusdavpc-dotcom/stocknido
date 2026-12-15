@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Producto')}">
+    <title>Formulario de productos</title></head>
+
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main>
+    <h1>Producto</h1>
+    <div class="tarjeta">
+        <form th:action="@{/productos}" th:object="${form}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <label>Código <input th:field="*{codigo}"></label>
+            <label>Nombre <input th:field="*{nombre}"></label>
+            <label>Categoría
+                <select th:field="*{categoriaId}">
+                    <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}"></option>
+                </select>
+            </label>
+            <label>Precio <input type="number" step="0.01" min="0" th:field="*{precio}"></label>
+            <label>Stock mínimo <input type="number" min="0" th:field="*{stockMinimo}"></label>
+            <label>Activo <input type="checkbox" th:field="*{activo}"></label>
+            <button>Guardar</button>
+            <p class="alerta" th:each="e : ${#fields.errors('*')}" th:text="${e}"></p>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

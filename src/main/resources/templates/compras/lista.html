@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Compras')}">
+    <title>Compras</title></head>
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main>
+    <h1>Compras</h1>
+    <div class="tarjeta">
+        <form th:action="@{/compras/proveedores}" method="post">
+            <label>Nuevo proveedor <input name="nombre" required></label>
+            <label>Teléfono <input name="telefono" maxlength="30"></label>
+            <button>Crear</button>
+        </form>
+    </div>
+    <div class="tarjeta">
+        <form th:action="@{/compras}" method="post">
+            <label>Proveedor
+                <select name="proveedorId">
+                    <option th:each="p : ${proveedores}" th:value="${p.id}" th:text="${p.nombre}"></option>
+                </select>
+            </label>
+            <table>
+                <tr><th>Producto</th><th>Cantidad</th><th>Costo unitario</th></tr>
+                <tr th:each="i : ${#numbers.sequence(0, 4)}">
+                    <td>
+                        <select th:name="|lineas[${i}].productoId|">
+                            <option value="">-- ninguno --</option>
+                            <option th:each="p : ${productos}" th:value="${p.id}" th:text="${p.nombre}"></option>
+                        </select>
+                    </td>
+                    <td><input type="number" min="1" th:name="|lineas[${i}].cantidad|"></td>
+                    <td><input type="number" min="0" step="0.01" th:name="|lineas[${i}].costo|"></td>
+                </tr>
+            </table>
+            <button>Confirmar compra</button>
+        </form>
+    </div>
+    <div class="tarjeta">
+        <h2>Historial</h2>
+        <table>
+            <tr><th>#</th><th>Fecha</th><th>Proveedor</th><th>Total</th></tr>
+            <tr th:each="c : ${compras}">
+                <td th:text="${c.id}"></td>
+                <td th:text="${#temporals.format(c.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${c.proveedor.nombre}"></td>
+                <td th:text="${c.total}"></td>
+            </tr>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>
